@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380">
+  <rect width="820" height="380" fill="#FFFFFF"/>
+  <text x="410" y="32" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#0F172A">Gambarajah Blok Multimeter Digital (DMM)</text>
+
+  <!-- Connections -->
+  <g stroke="#475569" stroke-width="2.2" fill="none">
+    <!-- Input bus -->
+    <line x1="125" y1="195" x2="165" y2="195"/>
+    <line x1="165" y1="75" x2="165" y2="315"/>
+    <line x1="165" y1="75" x2="210" y2="75"/>
+    <line x1="165" y1="155" x2="210" y2="155"/>
+    <line x1="165" y1="235" x2="210" y2="235"/>
+    <line x1="165" y1="315" x2="210" y2="315"/>
+
+    <!-- Conditioning to ADC -->
+    <line x1="395" y1="75" x2="430" y2="75"/>
+    <line x1="395" y1="155" x2="430" y2="155"/>
+    <line x1="395" y1="235" x2="430" y2="235"/>
+    <line x1="395" y1="315" x2="430" y2="315"/>
+    <line x1="430" y1="75" x2="430" y2="315"/>
+    <line x1="430" y1="195" x2="465" y2="195"/>
+
+    <!-- ADC -> Logic -> LCD -->
+    <line x1="560" y1="195" x2="590" y2="195"/>
+    <line x1="695" y1="195" x2="722" y2="195"/>
+  </g>
+
+  <!-- Input Prob -->
+  <rect x="25" y="150" width="100" height="90" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+  <text x="75" y="186" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#3730A3">Input Prob</text>
+  <text x="75" y="206" text-anchor="middle" font-family="monospace" font-size="12" fill="#4F46E5">(V, I, Ω)</text>
+
+  <!-- 4 Signal Conditioning Blocks -->
+  <rect x="210" y="48" width="185" height="54" rx="8" fill="#F8FAFC" stroke="#4F46E5" stroke-width="2"/>
+  <text x="302" y="72" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Pengecil (Attenuator)</text>
+  <text x="302" y="90" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748B">Penukar Julat Voltan (V)</text>
+
+  <rect x="210" y="128" width="185" height="54" rx="8" fill="#F8FAFC" stroke="#0D9488" stroke-width="2"/>
+  <text x="302" y="152" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Penerus (Rectifier)</text>
+  <text x="302" y="170" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748B">Isyarat AU (AC) → AT (DC)</text>
+
+  <rect x="210" y="208" width="185" height="54" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-width="2"/>
+  <text x="302" y="232" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Perintang Pirau / I-ke-V</text>
+  <text x="302" y="250" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748B">Arus → Voltan Berkadar</text>
+
+  <rect x="210" y="288" width="185" height="54" rx="8" fill="#F8FAFC" stroke="#6366F1" stroke-width="2"/>
+  <text x="302" y="312" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Sumber Arus Tetap</text>
+  <text x="302" y="330" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748B">Pengukuran Rintangan (Ω)</text>
+
+  <!-- ADC -->
+  <rect x="465" y="145" width="95" height="100" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/>
+  <text x="512" y="185" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#115E59">ADC</text>
+  <text x="512" y="205" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0F766E">Analog ke</text>
+  <text x="512" y="220" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0F766E">Digital</text>
+
+  <!-- Unit Logik -->
+  <rect x="590" y="145" width="105" height="100" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <text x="642" y="180" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#92400E">Unit Logik /</text>
+  <text x="642" y="198" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#92400E">Mikropengawal</text>
+  <text x="642" y="218" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#B45309">&amp; Decoder</text>
+
+  <!-- Skrin LCD -->
+  <rect x="722" y="145" width="82" height="100" rx="8" fill="#0F172A" stroke="#4F46E5" stroke-width="2.5"/>
+  <text x="763" y="185" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Skrin</text>
+  <text x="763" y="205" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#5EEAD4">LCD</text>
+  <text x="763" y="224" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#94A3B8">Digital</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360">
+  <rect width="760" height="360" fill="#FFFFFF"/>
+  <text x="380" y="34" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#0F172A">Litar Meter Ohm Jenis Siri (Series Ohmmeter)</text>
+
+  <!-- Main Wires -->
+  <g stroke="#0F172A" stroke-width="2.5" fill="none">
+    <!-- Top wire left to R1 -->
+    <line x1="110" y1="100" x2="175" y2="100"/>
+    <!-- R1 to node -->
+    <line x1="255" y1="100" x2="355" y2="100"/>
+    <!-- Node to R2 -->
+    <line x1="355" y1="100" x2="420" y2="100"/>
+    <!-- R2 to Terminal A -->
+    <line x1="505" y1="100" x2="585" y2="100"/>
+    <!-- Bottom wire -->
+    <line x1="110" y1="270" x2="585" y2="270"/>
+    <!-- Left battery vertical -->
+    <line x1="110" y1="100" x2="110" y2="170"/>
+    <line x1="110" y1="202" x2="110" y2="270"/>
+    <!-- Meter branch -->
+    <line x1="355" y1="100" x2="355" y2="150"/>
+    <line x1="355" y1="220" x2="355" y2="270"/>
+    <!-- Rx vertical -->
+    <line x1="595" y1="110" x2="595" y2="145"/>
+    <line x1="595" y1="225" x2="595" y2="260"/>
+  </g>
+
+  <!-- Battery symbol -->
+  <line x1="88" y1="170" x2="132" y2="170" stroke="#4F46E5" stroke-width="4"/>
+  <line x1="98" y1="184" x2="122" y2="184" stroke="#0F172A" stroke-width="2.5"/>
+  <line x1="88" y1="194" x2="132" y2="194" stroke="#4F46E5" stroke-width="4"/>
+  <line x1="98" y1="202" x2="122" y2="202" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="64" y="192" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#4F46E5">V</text>
+  <text x="64" y="210" text-anchor="end" font-family="sans-serif" font-size="12" fill="#475569">(Bateri)</text>
+  <text x="122" y="162" font-family="sans-serif" font-size="14" font-weight="700" fill="#DC2626">+</text>
+
+  <!-- R1 Resistor -->
+  <rect x="175" y="84" width="80" height="32" rx="4" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+  <text x="215" y="105" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#3730A3">R1</text>
+  <text x="215" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">Had Arus</text>
+
+  <!-- R2 Variable Resistor -->
+  <rect x="420" y="84" width="85" height="32" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <line x1="432" y1="126" x2="494" y2="74" stroke="#D97706" stroke-width="2.2"/>
+  <polygon points="498,70 487,74 493,81" fill="#D97706"/>
+  <text x="462" y="105" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#92400E">R2</text>
+  <text x="462" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#92400E">Pelaras Sifar (0Ω ADJ)</text>
+
+  <!-- Meter (Rm) -->
+  <circle cx="355" cy="185" r="35" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.8"/>
+  <text x="355" y="182" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#115E59">Meter</text>
+  <text x="355" y="200" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#0D9488">(Rm)</text>
+
+  <!-- Terminals A & B -->
+  <circle cx="595" cy="100" r="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <circle cx="595" cy="270" r="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="615" y="105" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Terminal A</text>
+  <text x="615" y="275" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Terminal B</text>
+
+  <!-- Rx -->
+  <rect x="577" y="145" width="36" height="80" rx="4" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <text x="625" y="180" font-family="monospace" font-size="15" font-weight="700" fill="#0F172A">Rx</text>
+  <text x="625" y="198" font-family="sans-serif" font-size="12" fill="#475569">(Rintangan diuji)</text>
+
+  <!-- Scale bar note -->
+  <rect x="110" y="302" width="540" height="36" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="380" y="325" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#334155">Skala Terbalik: ∞ Ω di Kiri (Prob Terbuka)  →  0 Ω di Kanan (Prob Dipintaskan)</text>
+</svg>

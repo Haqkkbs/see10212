@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360">
+  <rect width="760" height="360" fill="#FFFFFF"/>
+  <text x="380" y="34" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#0F172A">Litar Meter Ohm Jenis Pirau (Shunt Ohmmeter)</text>
+
+  <!-- Wires -->
+  <g stroke="#0F172A" stroke-width="2.5" fill="none">
+    <!-- Left battery vertical -->
+    <line x1="90" y1="100" x2="90" y2="170"/>
+    <line x1="90" y1="202" x2="90" y2="270"/>
+    <!-- Top line to Switch S -->
+    <line x1="90" y1="100" x2="145" y2="100"/>
+    <!-- Switch S open blade -->
+    <line x1="145" y1="100" x2="195" y2="78" stroke="#DC2626" stroke-width="3"/>
+    <!-- After switch to R1 -->
+    <line x1="200" y1="100" x2="235" y2="100"/>
+    <!-- R1 to R2 -->
+    <line x1="310" y1="100" x2="345" y2="100"/>
+    <!-- R2 to Meter Node and Terminal A -->
+    <line x1="425" y1="100" x2="585" y2="100"/>
+    <!-- Bottom return -->
+    <line x1="90" y1="270" x2="585" y2="270"/>
+    <!-- Meter parallel branch -->
+    <line x1="480" y1="100" x2="480" y2="150"/>
+    <line x1="480" y1="220" x2="480" y2="270"/>
+    <!-- Rx parallel branch -->
+    <line x1="595" y1="110" x2="595" y2="145"/>
+    <line x1="595" y1="225" x2="595" y2="260"/>
+  </g>
+
+  <!-- Switch terminals -->
+  <circle cx="145" cy="100" r="4.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+  <circle cx="200" cy="100" r="4.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+  <text x="172" y="64" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#DC2626">Suis S (Wajib)</text>
+
+  <!-- Battery -->
+  <line x1="68" y1="170" x2="112" y2="170" stroke="#4F46E5" stroke-width="4"/>
+  <line x1="78" y1="184" x2="102" y2="184" stroke="#0F172A" stroke-width="2.5"/>
+  <line x1="68" y1="194" x2="112" y2="194" stroke="#4F46E5" stroke-width="4"/>
+  <line x1="78" y1="202" x2="102" y2="202" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="58" y="190" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#4F46E5">V</text>
+  <text x="58" y="208" text-anchor="end" font-family="sans-serif" font-size="11" fill="#475569">(Bateri)</text>
+
+  <!-- R1 -->
+  <rect x="235" y="84" width="75" height="32" rx="4" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+  <text x="272" y="105" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#3730A3">R1</text>
+
+  <!-- R2 -->
+  <rect x="345" y="84" width="80" height="32" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <line x1="355" y1="126" x2="414" y2="74" stroke="#D97706" stroke-width="2.2"/>
+  <polygon points="418,70 407,74 413,81" fill="#D97706"/>
+  <text x="385" y="105" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#92400E">R2</text>
+  <text x="385" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#92400E">Pelaras Sifar</text>
+
+  <!-- Meter (Rm) -->
+  <circle cx="480" cy="185" r="35" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.8"/>
+  <text x="480" y="182" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#115E59">Meter</text>
+  <text x="480" y="200" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#0D9488">(Rm)</text>
+
+  <!-- Terminals A & B -->
+  <circle cx="595" cy="100" r="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <circle cx="595" cy="270" r="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="614" y="105" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Terminal A</text>
+  <text x="614" y="275" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Terminal B</text>
+
+  <!-- Rx Selari -->
+  <rect x="577" y="145" width="36" height="80" rx="4" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <text x="625" y="180" font-family="monospace" font-size="15" font-weight="700" fill="#0F172A">Rx</text>
+  <text x="625" y="198" font-family="sans-serif" font-size="12" fill="#475569">(Selari / Rintangan Rendah)</text>
+
+  <!-- Scale bar note -->
+  <rect x="90" y="302" width="580" height="36" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="380" y="325" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#334155">Skala Normal: 0 Ω di Kiri (Prob Dipintaskan, Im = 0)  →  ∞ Ω di Kanan (Prob Terbuka)</text>
+</svg>

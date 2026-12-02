@@ -1,0 +1,6 @@
+{
+  "name": "SEE10212 — Topik 1: Meter Arus Terus (AT)",
+  "description": "Aplikasi web nota pembelajaran interaktif kursus SEE10212 Alat Pengukuran (Topik 1: Meter Arus Terus) lengkap dengan simulator GBMK, kalkulator formula, peta minda interaktif, dan kuiz formatif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
