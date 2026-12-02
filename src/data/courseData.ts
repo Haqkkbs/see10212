@@ -167,7 +167,7 @@ export const GBMK_HOTSPOTS: HotspotItem[] = [
     en: 'Permanent Magnet',
     description:
       'Berbentuk ladam kuda dengan kutub Utara (N) dan Selatan (S) untuk menghasilkan medan magnet kekal yang seragam.',
-    x: 19,
+    x: 20,
     y: 52,
   },
   {
@@ -177,8 +177,8 @@ export const GBMK_HOTSPOTS: HotspotItem[] = [
     en: 'Moving Coil',
     description:
       'Gegelung dawai kuprum halus yang dililit pada rangka aluminium ringan dan boleh berputar bebas pada paksi.',
-    x: 56,
-    y: 52,
+    x: 61,
+    y: 53,
   },
   {
     id: 'core',
@@ -187,8 +187,8 @@ export const GBMK_HOTSPOTS: HotspotItem[] = [
     en: 'Soft-Iron Core',
     description:
       'Terletak di tengah-tengah gegelung untuk menumpukan fluks magnet supaya medan magnet sentiasa seragam (jejari).',
-    x: 47,
-    y: 52,
+    x: 42,
+    y: 70,
   },
   {
     id: 'spring',
@@ -196,9 +196,9 @@ export const GBMK_HOTSPOTS: HotspotItem[] = [
     title: 'Spring Kawalan',
     en: 'Control Springs / Hairsprings',
     description:
-      'Dua spring pilin di bahagian atas dan bawah gegelung yang bertindak sebagai pengalir arus ke gegelung serta memberikan daya kawalan (Tc).',
-    x: 47,
-    y: 30,
+      'Dua spring pilin di paksi atas dan bawah gegelung yang bertindak sebagai pengalir arus ke gegelung serta memberikan daya kawalan (Tc).',
+    x: 52,
+    y: 66,
   },
   {
     id: 'pointer',
@@ -207,8 +207,8 @@ export const GBMK_HOTSPOTS: HotspotItem[] = [
     en: 'Pointer & Scale',
     description:
       'Jarum penunjuk yang ringan disambungkan ke gegelung untuk menunjukkan bacaan pada papan skala.',
-    x: 68,
-    y: 18,
+    x: 64,
+    y: 23,
   },
 ];
 

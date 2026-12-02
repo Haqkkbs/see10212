@@ -332,23 +332,71 @@ export const Module01Intro: React.FC<Module01IntroProps> = ({ pageIndex, onNavig
                 stroke="#1E293B"
                 strokeWidth="3"
               />
-              <circle cx="300" cy="258" r="10" fill="#E2E8F0" stroke="#0F172A" strokeWidth="2" />
-
-              <g
-                stroke={selectedHotspotId === 'spring' ? '#0D9488' : '#D97706'}
-                strokeWidth="2.8"
-                fill="none"
-              >
-                <path d="M 300 180 C 316 178, 316 164, 300 164 C 282 164, 282 184, 300 186 C 322 188, 322 158, 300 156" />
-                <path d="M 300 336 C 314 338, 314 350, 300 350 C 284 350, 284 334, 300 332" />
-              </g>
+              {/* Concentric Phosphor-Bronze Spiral Control Spring (mounted directly on central pivot spindle) */}
+              {(() => {
+                const pts: string[] = [];
+                const cx = 300;
+                const cy = 258;
+                const turns = 2.65;
+                const steps = 72;
+                for (let i = 0; i <= steps; i++) {
+                  const t = i / steps;
+                  const angle = t * turns * Math.PI * 2 - Math.PI / 2;
+                  const r = 11 + t * 21; // r = 11..32 cleanly inside the soft-iron core (r=46)
+                  const px = cx + Math.cos(angle) * r;
+                  const py = cy + Math.sin(angle) * r;
+                  pts.push(`${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`);
+                }
+                const lastAngle = turns * Math.PI * 2 - Math.PI / 2;
+                const anchorX = cx + Math.cos(lastAngle) * 36;
+                const anchorY = cy + Math.sin(lastAngle) * 36;
+                const springStroke = selectedHotspotId === 'spring' ? '#2DD4BF' : '#F59E0B';
+                return (
+                  <g>
+                    {/* Subtle contrast halo behind spiral */}
+                    <path
+                      d={pts.join(' ')}
+                      fill="none"
+                      stroke="#0F172A"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      opacity="0.45"
+                    />
+                    {/* Phosphor-bronze hairspring spiral */}
+                    <path
+                      d={pts.join(' ')}
+                      fill="none"
+                      stroke={springStroke}
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                    />
+                    {/* Fixed anchor post for outer end of control spring */}
+                    <line
+                      x1={(cx + Math.cos(lastAngle) * 32).toFixed(1)}
+                      y1={(cy + Math.sin(lastAngle) * 32).toFixed(1)}
+                      x2={anchorX.toFixed(1)}
+                      y2={anchorY.toFixed(1)}
+                      stroke={springStroke}
+                      strokeWidth="2.5"
+                    />
+                    <circle
+                      cx={anchorX}
+                      cy={anchorY}
+                      r="3.8"
+                      fill="#E2E8F0"
+                      stroke="#0F172A"
+                      strokeWidth="1.5"
+                    />
+                  </g>
+                );
+              })()}
 
               <g transform="rotate(24 300 258)">
                 <polygon
                   points="296,258 304,258 301,68 299,68"
                   fill={selectedHotspotId === 'pointer' ? '#4F46E5' : '#DC2626'}
                 />
-                <circle cx="300" cy="258" r="8" fill="#0F172A" />
+                <circle cx="300" cy="258" r="9" fill="#0F172A" stroke="#E2E8F0" strokeWidth="2" />
               </g>
 
               {GBMK_HOTSPOTS.map((spot) => {
