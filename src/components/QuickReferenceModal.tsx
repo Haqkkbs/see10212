@@ -38,7 +38,7 @@ const FORMULA_CARDS = [
     formula: 'Rsh = (Im × Rm) / (I − Im)',
     accent: 'teal' as const,
     notes:
-      'Disambung SELARI dengan gegelung meter untuk memintas sebahagian besar arus beban (I > Im).',
+      'Disambung SELARI dengan gegelung meter untuk memintas arus lebihan (I > Im). Menyokong julat tunggal, pelbagai julat (Rsh1–Rsh3), dan Pirau Ayrton (Ra, Rb, Rc).',
   },
   {
     title: 'Kepekaan & Rintangan Dalaman Meter',

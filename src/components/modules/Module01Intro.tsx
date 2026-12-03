@@ -9,6 +9,17 @@ import {
 } from '../../data/courseData';
 import { ModuleId } from '../../types';
 import { PdfFigure } from '../PdfFigure';
+import { AnalogPrincipleKey, AnalogPrincipleVisual } from '../AnalogPrincipleVisual';
+
+const PRINCIPLE_KEYS: AnalogPrincipleKey[] = [
+  'pmmc',
+  'moving-iron',
+  'electrodynamometer',
+  'hot-wire',
+  'thermocouple',
+  'induction',
+  'electrostatic',
+];
 
 interface Module01IntroProps {
   pageIndex: number;
@@ -17,6 +28,7 @@ interface Module01IntroProps {
 
 export const Module01Intro: React.FC<Module01IntroProps> = ({ pageIndex, onNavigate }) => {
   const [selectedHotspotId, setSelectedHotspotId] = useState<string>(GBMK_HOTSPOTS[0].id);
+  const [selectedPrincipleIdx, setSelectedPrincipleIdx] = useState<number>(0);
   const [glossaryQuery, setGlossaryQuery] = useState('');
   const [checkedOutcomes, setCheckedOutcomes] = useState<number[]>([]);
 
@@ -156,49 +168,90 @@ export const Module01Intro: React.FC<Module01IntroProps> = ({ pageIndex, onNavig
     );
   }
 
-  // Page 2: Prinsip Instrumen Analog Elektrik
+  // Page 2: Prinsip Instrumen Analog Elektrik (Interaktif dengan Gambar Rajah)
   if (pageIndex === 2) {
+    const activePrinciple = ANALOG_PRINCIPLES[selectedPrincipleIdx] ?? ANALOG_PRINCIPLES[0];
+    const activeKey = PRINCIPLE_KEYS[selectedPrincipleIdx] ?? 'pmmc';
+
     return (
-      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7">
-        <p className="text-xs font-mono text-teal-700 dark:text-teal-400 mb-1">
-          Seksyen 1.1 · Konsep Asas Meter AT
-        </p>
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
-          7 Prinsip Instrumen Pengukuran Analog Elektrik
-        </h2>
-        <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
-          Instrumen analog elektrik beroperasi berdasarkan pelbagai prinsip berikut, dengan GBMK sebagai mekanisme teras dalam kursus ini:
-        </p>
-        <div className="divide-y divide-slate-200/80 dark:divide-slate-800 border-t border-b border-slate-200/80 dark:border-slate-800">
-          {ANALOG_PRINCIPLES.map((item, i) => (
-            <div
-              key={item.name}
-              className={`py-2.5 px-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5 ${
-                item.primary ? 'bg-indigo-50/60 dark:bg-indigo-950/30' : ''
-              }`}
-            >
-              <div className="sm:w-72 shrink-0">
-                <span className="font-mono text-xs text-slate-400 mr-2 tabular-nums">
-                  0{i + 1}
-                </span>
-                <span
-                  className={`font-semibold text-sm ${
-                    item.primary
-                      ? 'text-indigo-800 dark:text-indigo-300'
-                      : 'text-slate-900 dark:text-slate-100'
+      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+          <div>
+            <p className="text-xs font-mono text-teal-700 dark:text-teal-400 mb-0.5">
+              Seksyen 1.1 · Konsep Asas Meter AT
+            </p>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+              7 Prinsip Instrumen Pengukuran Analog Elektrik
+            </h2>
+          </div>
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            Pilih mana-mana prinsip di sebelah kiri untuk melihat rajah binaan
+          </span>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-5 items-stretch">
+          {/* Left: Clickable List of 7 Terms */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-1.5">
+            {ANALOG_PRINCIPLES.map((item, i) => {
+              const isSelected = i === selectedPrincipleIdx;
+              return (
+                <button
+                  key={item.name}
+                  type="button"
+                  onClick={() => setSelectedPrincipleIdx(i)}
+                  className={`w-full text-left px-3.5 py-2.5 rounded-xl border transition-colors flex items-center justify-between gap-2 ${
+                    isSelected
+                      ? 'bg-indigo-50/90 dark:bg-indigo-950/50 border-indigo-500 dark:border-indigo-400 shadow-xs'
+                      : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
                   }`}
                 >
-                  {item.name}
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 ml-1.5">
-                  ({item.en})
-                </span>
-              </div>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-snug">
-                {item.note}
-              </p>
-            </div>
-          ))}
+                  <div className="min-w-0">
+                    <div className="flex items-baseline gap-2">
+                      <span
+                        className={`font-mono text-xs tabular-nums shrink-0 ${
+                          isSelected
+                            ? 'font-bold text-indigo-600 dark:text-indigo-400'
+                            : 'text-slate-400'
+                        }`}
+                      >
+                        0{i + 1}
+                      </span>
+                      <span
+                        className={`font-semibold text-sm truncate ${
+                          isSelected
+                            ? 'text-indigo-900 dark:text-indigo-200'
+                            : 'text-slate-900 dark:text-slate-100'
+                        }`}
+                      >
+                        {item.name}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 pl-6 truncate">
+                      {item.en}
+                      {item.primary ? ' · Fokus Utama Kursus' : ''}
+                    </p>
+                  </div>
+                  <ArrowRight
+                    className={`w-4 h-4 shrink-0 transition-transform ${
+                      isSelected
+                        ? 'text-indigo-600 dark:text-indigo-400 translate-x-0.5'
+                        : 'text-slate-300 dark:text-slate-600'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Live Illustrated Cutaway Diagram + Technical Summary */}
+          <div className="lg:col-span-7">
+            <AnalogPrincipleVisual
+              principleKey={activeKey}
+              title={activePrinciple.name}
+              enTitle={activePrinciple.en}
+              note={activePrinciple.note}
+            />
+          </div>
         </div>
       </section>
     );
